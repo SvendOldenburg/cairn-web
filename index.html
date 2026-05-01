@@ -1088,7 +1088,7 @@
         </svg>
         <span class="nav-wordmark">Cairn</span>
       </a>
-      <a href="#booking" class="nav-cta">Book the Audit</a>
+      <a href="#" class="nav-cta" data-cal-link="cairn/clarity" data-cal-namespace="clarity" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book the Audit</a>
     </div>
   </nav>
 
@@ -1110,7 +1110,7 @@
     </p>
 
     <div class="hero-actions hero-enter hero-enter-4">
-      <a href="#booking" class="btn-primary">
+      <a href="#" class="btn-primary" data-cal-link="cairn/clarity" data-cal-namespace="clarity" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
         Book the Audit -- $997
       </a>
       <a href="#process" class="btn-ghost">How it works</a>
@@ -1389,27 +1389,13 @@
         </div>
       </div>
 
-      <div class="cal-placeholder reveal reveal-delay-2">
-        <div class="cal-header">
-          <span class="cal-title">Select a time</span>
-          <span class="cal-title" style="opacity: 0.5;">May 2026</span>
-        </div>
-        <div class="cal-body">
-          <div class="cal-stones">
-            <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" width="64" height="54">
-              <ellipse cx="60" cy="88" rx="50" ry="10" fill="#F5F1EB"/>
-              <ellipse cx="60" cy="72" rx="36" ry="9"  fill="#F5F1EB"/>
-              <ellipse cx="60" cy="55" rx="26" ry="8"  fill="#F5F1EB"/>
-              <ellipse cx="60" cy="40" rx="17" ry="7"  fill="#F5F1EB"/>
-              <ellipse cx="60" cy="27" rx="11" ry="6"  fill="#F5F1EB"/>
-              <ellipse cx="60" cy="16" rx="7"  ry="5"  fill="#F5F1EB"/>
-            </svg>
-          </div>
-          <p class="cal-placeholder-text">
-            Cal.com booking widget<br>will appear here
-          </p>
-          <button class="cal-cta">Book Now -- $997</button>
-        </div>
+      <div class="cal-placeholder reveal reveal-delay-2" style="display:flex;align-items:center;justify-content:center;">
+        <button class="cal-cta"
+          data-cal-link="cairn/clarity"
+          data-cal-namespace="clarity"
+          data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
+          Book Now -- $997
+        </button>
       </div>
     </div>
   </section>
@@ -1474,7 +1460,7 @@
         </h2>
       </div>
       <div class="reveal reveal-delay-2" style="flex-shrink: 0;">
-        <a href="#booking" class="btn-primary" style="font-size: 13px; padding: 16px 36px;">
+        <a href="#" class="btn-primary" style="font-size: 13px; padding: 16px 36px;" data-cal-link="cairn/clarity" data-cal-namespace="clarity" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
           Book the Audit -- $997
         </a>
         <div style="margin-top: 12px; font-size: 12px; color: var(--sage); text-align: center; letter-spacing: 0.04em;">
@@ -1503,7 +1489,7 @@
       <div class="footer-links">
         <a href="#" class="footer-link">How It Works</a>
         <a href="#included" class="footer-link">What's Included</a>
-        <a href="#booking" class="footer-link">Book the Audit</a>
+        <a href="#" class="footer-link" data-cal-link="cairn/clarity" data-cal-namespace="clarity" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book the Audit</a>
       </div>
       <div class="footer-legal">
         cairnworks.cc &nbsp;&middot;&nbsp; Aetherium Alchemy LLC
@@ -1539,6 +1525,14 @@
       if (!wasOpen) item.classList.add('open');
     }
   </script>
+
+  <!-- Cal element-click embed code begins -->
+  <script type="text/javascript">
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "clarity", {origin:"https://app.cal.com"});
+    Cal.ns.clarity("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+  </script>
+  <!-- Cal element-click embed code ends -->
 
 </body>
 </html>
