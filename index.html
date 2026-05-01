@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cairn — Get Your Business Back</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --linen:      #F5F1EB;
+      --linen-mid:  #EDE8DF;
+      --linen-dark: #E4DDD3;
+      --forest:     #2D4A3E;
+      --terracotta: #C4714E;
+      --charcoal:   #1A1A1A;
+      --sage:       #8B9E96;
+      --white:      #FFFFFF;
+
+      --shadow-sm: 0 2px 8px rgba(26,26,26,0.06);
+      --shadow-md: 0 4px 20px rgba(26,26,26,0.08);
+      --shadow-lg: 0 8px 40px rgba(26,26,26,0.12);
+      --radius: 8px;
+
+      --max: 1080px;
+      --pad-x: clamp(24px, 6vw, 80px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--linen);
+      color: var(--charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── UTILS ── */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .label--accent { color: var(--terracotta); }
+    .label--light  { color: rgba(139,158,150,0.75); }
+
+    .brush-rule {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── HERO ENTRANCE ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter { animation: fadeUp 0.8s ease both; }
+    .hero-enter-1 { animation-delay: 0.1s; }
+    .hero-enter-2 { animation-delay: 0.25s; }
+    .hero-enter-3 { animation-delay: 0.4s; }
+    .hero-enter-4 { animation-delay: 0.58s; }
+    .hero-enter-5 { animation-delay: 0.72s; }
+
+    /* ═══════════════════════════════
+       NAV
+    ═══════════════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--linen);
+      border-bottom: 1px solid rgba(45,74,62,0.08);
+      transition: box-shadow 0.3s ease;
+    }
+    .nav.scrolled { box-shadow: var(--shadow-sm); }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-wordmark {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .nav-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      background: var(--forest);
+      color: var(--linen);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .nav-cta:hover {
+      background: var(--charcoal);
+      transform: translateY(-1px);
+    }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      padding: clamp(64px, 10vw, 120px) var(--pad-x) clamp(56px, 8vw, 96px);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .hero-eyebrow-line {
+      width: 36px;
+      height: 1px;
+      background: var(--terracotta);
+      opacity: 0.6;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest);
+      line-height: 0.95;
+      margin-bottom: 32px;
+      max-width: 760px;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--charcoal);
+      line-height: 1.75;
+      max-width: 540px;
+      opacity: 0.78;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 15px 32px;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 12px rgba(196,113,78,0.28);
+    }
+    .btn-primary:hover {
+      background: #b35f3d;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(196,113,78,0.34);
+    }
+
+    .btn-ghost {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      background: transparent;
+      color: var(--forest);
+      border: 1.5px solid rgba(45,74,62,0.3);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .hero-mark {
+      margin-top: 72px;
+    }
+
+    /* ═══════════════════════════════
+       BRUSH DIVIDER
+    ═══════════════════════════════ */
+    .brush-section {
+      padding: 0 var(--pad-x);
+      max-width: var(--max);
+      margin: 0 auto 0;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ═══════════════════════════════
+       RECOGNITION — "Does this sound familiar?"
+    ═══════════════════════════════ */
+    .recognition {
+      padding: clamp(64px, 9vw, 112px) var(--pad-x);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .recognition-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+
+    .recognition-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1.1;
+    }
+
+    .recognition-intro {
+      font-size: 16px;
+      color: var(--charcoal);
+      line-height: 1.75;
+      opacity: 0.72;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pain-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--terracotta);
+      opacity: 0.5;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .pain-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .pain-card:hover::before { transform: scaleX(1); }
+
+    .pain-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 16px;
+    }
+
+    .pain-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .pain-body {
+      font-size: 14px;
+      color: var(--charcoal);
+      line-height: 1.65;
+      opacity: 0.7;
+    }
+
+    /* ═══════════════════════════════
+       DARK INTERLUDE — Big Stat
+    ═══════════════════════════════ */
+    .interlude {
+      background: var(--forest);
+      padding: clamp(56px, 8vw, 96px) var(--pad-x);
+    }
+
+    .interlude-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .interlude-quote {
+      flex: 1;
+    }
+
+    .interlude-quote-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-style: italic;
+      color: var(--linen);
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .interlude-quote-attr {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .interlude-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .i-stat {
+      text-align: center;
+      padding: 28px 44px;
+      border-top: 1px solid rgba(139,158,150,0.18);
+    }
+    .i-stat:first-child { border-top: none; }
+
+    .i-stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 56px;
+      color: var(--linen);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .i-stat-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* ═══════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════ */
+    .process {
+      padding: clamp(64px, 9vw, 112px) var(--pad-x);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .process-header {
+      margin-bottom: 64px;
+    }
+
+    .section-kicker {
+      margin-bottom: 20px;
+    }
+
+    .process-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1.1;
+      max-width: 560px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: calc(24px + 0px);
+      right: calc(24px + 0px);
+      height: 1px;
+      background: rgba(45,74,62,0.15);
+      z-index: 0;
+    }
+
+    .step {
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .step:first-child { padding-left: 0; }
+    .step:last-child  { padding-right: 0; }
+
+    .step-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--linen);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+
+    .step-timing {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .step-body {
+      font-size: 14px;
+      color: var(--charcoal);
+      line-height: 1.65;
+      opacity: 0.68;
+    }
+
+    /* ═══════════════════════════════
+       WHAT'S INCLUDED
+    ═══════════════════════════════ */
+    .included {
+      background: var(--linen-mid);
+      padding: clamp(64px, 9vw, 112px) var(--pad-x);
+    }
+
+    .included-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .included-left .label {
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .included-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(30px, 3.5vw, 44px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .included-desc {
+      font-size: 16px;
+      color: var(--charcoal);
+      line-height: 1.75;
+      opacity: 0.72;
+      margin-bottom: 40px;
+    }
+
+    .price-block {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 32px;
+    }
+
+    .price-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 52px;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: var(--sage);
+      letter-spacing: 0.04em;
+    }
+
+    .guarantee-callout {
+      background: rgba(196,113,78,0.08);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 18px 22px;
+    }
+
+    .guarantee-callout .label { margin-bottom: 8px; }
+
+    .guarantee-callout p {
+      font-size: 14px;
+      color: var(--charcoal);
+      line-height: 1.65;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(139,158,150,0.2);
+    }
+    .item:first-child { padding-top: 0; }
+    .item:last-child  { border-bottom: none; }
+
+    .item-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      flex-shrink: 0;
+      padding-top: 3px;
+      width: 28px;
+    }
+
+    .item-text {}
+
+    .item-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--charcoal);
+      opacity: 0.65;
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════
+       COMPARISON
+    ═══════════════════════════════ */
+    .comparison {
+      padding: clamp(64px, 9vw, 112px) var(--pad-x);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .comparison-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .comparison-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1.1;
+      margin-top: 16px;
+    }
+
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cmp-col {
+      border-radius: var(--radius);
+      padding: 36px 32px;
+    }
+
+    .cmp-col.with {
+      background: var(--forest);
+    }
+
+    .cmp-col.without {
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cmp-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .cmp-col.with .cmp-label { color: var(--sage); }
+    .cmp-col.without .cmp-label { color: rgba(26,26,26,0.4); }
+
+    .cmp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cmp-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .cmp-col.with li { color: rgba(245,241,235,0.85); }
+    .cmp-col.without li { color: rgba(26,26,26,0.65); }
+
+    .cmp-icon {
+      font-weight: 600;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+    .cmp-col.with  .cmp-icon { color: var(--sage); }
+    .cmp-col.without .cmp-icon { color: var(--terracotta); }
+
+    /* ═══════════════════════════════
+       BOOKING SECTION
+    ═══════════════════════════════ */
+    .booking {
+      background: var(--forest);
+      padding: clamp(64px, 9vw, 112px) var(--pad-x);
+    }
+
+    .booking-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .booking-left {}
+
+    .booking-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--linen);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .booking-sub {
+      font-size: 16px;
+      color: rgba(245,241,235,0.7);
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .booking-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .booking-detail {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .booking-detail-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(245,241,235,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .booking-detail-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--sage);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .booking-detail-text {
+      font-size: 14px;
+      color: rgba(245,241,235,0.75);
+      line-height: 1.5;
+    }
+
+    .booking-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(139,158,150,0.18);
+    }
+
+    .booking-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 44px;
+      color: var(--linen);
+      line-height: 1;
+    }
+
+    .booking-price-note {
+      font-size: 13px;
+      color: var(--sage);
+    }
+
+    /* Calendar placeholder */
+    .cal-placeholder {
+      background: rgba(245,241,235,0.05);
+      border: 1px solid rgba(139,158,150,0.2);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(139,158,150,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cal-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,241,235,0.6);
+    }
+
+    .cal-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      padding: 48px 32px;
+    }
+
+    .cal-stones {
+      opacity: 0.18;
+    }
+
+    .cal-placeholder-text {
+      font-size: 13px;
+      color: rgba(245,241,235,0.4);
+      letter-spacing: 0.06em;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .cal-cta {
+      margin-top: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 2px 12px rgba(196,113,78,0.3);
+    }
+    .cal-cta:hover {
+      background: #b35f3d;
+      transform: translateY(-1px);
+    }
+
+    /* ═══════════════════════════════
+       FAQ
+    ═══════════════════════════════ */
+    .faq {
+      padding: clamp(64px, 9vw, 112px) var(--pad-x);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .faq-header {
+      margin-bottom: 52px;
+    }
+
+    .faq-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 3.5vw, 40px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1.1;
+      margin-top: 14px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      max-width: 720px;
+    }
+
+    .faq-item {
+      border-top: 1px solid rgba(45,74,62,0.1);
+      padding: 24px 0;
+    }
+    .faq-item:last-child { border-bottom: 1px solid rgba(45,74,62,0.1); }
+
+    .faq-q {
+      font-family: 'DM Serif Display', serif;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+    }
+
+    .faq-toggle {
+      font-size: 20px;
+      color: var(--terracotta);
+      flex-shrink: 0;
+      line-height: 1.2;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .faq-a {
+      font-size: 15px;
+      color: var(--charcoal);
+      line-height: 1.75;
+      opacity: 0.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.25s ease;
+    }
+
+    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+    /* ═══════════════════════════════
+       FINAL CTA BAND
+    ═══════════════════════════════ */
+    .final-cta {
+      background: var(--linen-dark);
+      padding: clamp(56px, 8vw, 96px) var(--pad-x);
+    }
+
+    .final-cta-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .final-cta-text .label { display: block; margin-bottom: 16px; }
+
+    .final-cta-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 3.5vw, 40px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1.1;
+    }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    .footer {
+      background: var(--forest);
+      padding: 48px var(--pad-x);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-wordmark {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--linen);
+      opacity: 0.75;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-link {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      text-decoration: none;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+    .footer-link:hover { opacity: 1; }
+
+    .footer-legal {
+      font-size: 11px;
+      color: var(--sage);
+      opacity: 0.5;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .recognition-header,
+      .included-inner,
+      .booking-inner,
+      .cmp-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .pain-grid  { grid-template-columns: 1fr; }
+      .steps      { grid-template-columns: 1fr 1fr; }
+      .steps::before { display: none; }
+
+      .interlude-inner {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .interlude-stats {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+      }
+
+      .i-stat {
+        border-top: none;
+        border-left: 1px solid rgba(139,158,150,0.18);
+        padding: 16px 24px;
+      }
+      .i-stat:first-child { border-left: none; }
+
+      .final-cta-inner { flex-direction: column; align-items: flex-start; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-links { gap: 20px; }
+    }
+
+    @media (max-width: 520px) {
+      .steps { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════
+       NAV
+  ═══════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 48 40" xmlns="http://www.w3.org/2000/svg" width="28" height="23" aria-hidden="true">
+          <ellipse cx="24" cy="36" rx="20" ry="4"  fill="#2D4A3E" opacity="0.9"/>
+          <ellipse cx="24" cy="28" rx="14.5" ry="3.6" fill="#2D4A3E" opacity="0.85"/>
+          <ellipse cx="24" cy="21" rx="10.5" ry="3.2" fill="#2D4A3E" opacity="0.8"/>
+          <ellipse cx="24" cy="15" rx="7"    ry="2.8" fill="#2D4A3E" opacity="0.75"/>
+          <ellipse cx="24" cy="10" rx="4.5"  ry="2.5" fill="#2D4A3E" opacity="0.7"/>
+          <ellipse cx="24" cy="6"  rx="2.8"  ry="2"   fill="#2D4A3E" opacity="0.65"/>
+        </svg>
+        <span class="nav-wordmark">Cairn</span>
+      </a>
+      <a href="#booking" class="nav-cta">Book the Audit</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════
+       HERO
+  ═══════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-eyebrow hero-enter hero-enter-1">
+      <div class="hero-eyebrow-line"></div>
+      <span class="label label--accent">AI Business Rescue Audit</span>
+    </div>
+
+    <h1 class="hero-headline hero-enter hero-enter-2">
+      Get Your<br>Business Back.
+    </h1>
+
+    <p class="hero-sub hero-enter hero-enter-3">
+      You built this business for freedom. At some point, quietly, it started running you. Cairn finds exactly where that's happening -- and fixes it, fast.
+    </p>
+
+    <div class="hero-actions hero-enter hero-enter-4">
+      <a href="#booking" class="btn-primary">
+        Book the Audit -- $997
+      </a>
+      <a href="#process" class="btn-ghost">How it works</a>
+    </div>
+
+    <div class="hero-mark hero-enter hero-enter-5">
+      <svg viewBox="0 0 700 28" xmlns="http://www.w3.org/2000/svg" width="100%" height="28" preserveAspectRatio="none">
+        <path d="M15,14 C70,7 130,18 200,13 C270,8 330,17 400,13 C470,9 540,17 620,13 C650,11 675,14 690,13"
+          stroke="#2D4A3E" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.2"/>
+        <path d="M25,17 C90,21 160,11 240,15 C310,19 380,11 450,15 C510,19 580,11 655,14"
+          stroke="#C4714E" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.18"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       RECOGNITION
+  ═══════════════════════════════ -->
+  <section style="padding: clamp(64px, 9vw, 112px) var(--pad-x); max-width: var(--max); margin: 0 auto;">
+    <div class="recognition-header reveal">
+      <div>
+        <div class="label section-kicker">The Problem</div>
+        <h2 class="recognition-h2" style="margin-top: 16px;">
+          Solopreneurs Built For Freedom. Not For This.
+        </h2>
+      </div>
+      <p class="recognition-intro">
+        Most service-based business owners aren't bad at running their business. They're just doing the jobs that AI should be doing for them -- and nobody told them which jobs or how.
+      </p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain-card reveal reveal-delay-1">
+        <div class="pain-num">01</div>
+        <div class="pain-title">Leads That Go Cold</div>
+        <p class="pain-body">You had a great discovery call. Then life happened. Three weeks later you remember them -- and it's too late. The follow-up that should run itself, doesn't.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <div class="pain-num">02</div>
+        <div class="pain-title">Admin Before Breakfast</div>
+        <p class="pain-body">Intake forms, onboarding emails, scheduling back-and-forth, invoices, reminders. You spend 10 hours a week on work that generates zero revenue. You know it. You can't stop it.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <div class="pain-num">03</div>
+        <div class="pain-title">Tools That Promise Everything</div>
+        <p class="pain-body">You've tried AI tools. Some stuck, most didn't. Now you have three subscriptions, two half-built workflows, and a vague sense that you're still missing something. You probably are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       DARK INTERLUDE
+  ═══════════════════════════════ -->
+  <section class="interlude">
+    <div class="interlude-inner">
+      <div class="interlude-quote reveal">
+        <p class="interlude-quote-text">
+          "I stopped dreading Monday mornings. The admin that was eating my Sundays is just handled now."
+        </p>
+        <div class="interlude-quote-attr">-- Sarah M., wellness coach &nbsp;&middot;&nbsp; Placeholder testimonial</div>
+      </div>
+      <div class="interlude-stats reveal reveal-delay-2">
+        <div class="i-stat">
+          <div class="i-stat-num">5+</div>
+          <div class="i-stat-label">Hours reclaimed weekly, guaranteed</div>
+        </div>
+        <div class="i-stat">
+          <div class="i-stat-num">48h</div>
+          <div class="i-stat-label">From audit to quick wins installed</div>
+        </div>
+        <div class="i-stat">
+          <div class="i-stat-num">$0</div>
+          <div class="i-stat-label">If we don't find them</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       HOW IT WORKS
+  ═══════════════════════════════ -->
+  <section id="process" style="padding: clamp(64px, 9vw, 112px) var(--pad-x); max-width: var(--max); margin: 0 auto;">
+    <div class="process-header reveal">
+      <div class="label section-kicker">How It Works</div>
+      <h2 class="process-h2" style="margin-top: 16px;">
+        From Audit to Quick Wins in 48 Hours
+      </h2>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-dot">1</div>
+        <div class="step-timing">Before the call</div>
+        <div class="step-title">Intake Form</div>
+        <p class="step-body">A short form before we meet. Your tools, your week, where time goes. By the time the call starts, your operation is already mapped. No wasted time on basics.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-dot">2</div>
+        <div class="step-timing">Day 1</div>
+        <div class="step-title">45-Min Audit</div>
+        <p class="step-body">Structured interview. Tight, specific, respectful of your time. A good interview guide surfaces every bottleneck in 45 minutes. Diagnosis only -- no selling on this call.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-dot">3</div>
+        <div class="step-timing">Within 24 hours</div>
+        <div class="step-title">Written Report</div>
+        <p class="step-body">The AI Rescue Report lands in your inbox. What's eating your time, what replaces it, in what order, with the tools named. Yours to keep regardless of what comes next.</p>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-dot">4</div>
+        <div class="step-timing">Within 48 hours</div>
+        <div class="step-title">Quick Wins Live</div>
+        <p class="step-body">2-4 AI solutions installed and running in your business. Not a list of tools. Working solutions chosen specifically for you. Proof before you commit to anything bigger.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       WHAT'S INCLUDED
+  ═══════════════════════════════ -->
+  <section id="included" class="included">
+    <div class="included-inner">
+      <div class="included-left reveal">
+        <span class="label label--accent">The Offer</span>
+        <h2 class="included-h2" style="margin-top: 16px;">
+          Everything In The AI Business Rescue Audit
+        </h2>
+        <p class="included-desc">
+          A complete diagnostic and implementation package. Not a consultation, not a list. The audit starts working before you finish your first coffee after the call.
+        </p>
+
+        <div class="price-block">
+          <div class="price-amount">$997</div>
+          <div class="price-note">One-time. Pay at booking.</div>
+        </div>
+
+        <div class="guarantee-callout">
+          <div class="label label--accent section-kicker">The Guarantee</div>
+          <p>If you leave the audit without identifying at least 5 hours a week you can reclaim, you pay nothing. Full refund. No questions asked.</p>
+        </div>
+      </div>
+
+      <div class="items-list reveal reveal-delay-2">
+        <div class="item">
+          <div class="item-num">01</div>
+          <div class="item-text">
+            <div class="item-title">Pre-Session Intake Form</div>
+            <div class="item-desc">Filled out before the call. By the time we start, your operation is already mapped.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">02</div>
+          <div class="item-text">
+            <div class="item-title">45-Minute Structured Audit</div>
+            <div class="item-desc">Diagnosis only. Tight, specific, and respectful of your time.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">03</div>
+          <div class="item-text">
+            <div class="item-title">Written AI Rescue Report</div>
+            <div class="item-desc">In your inbox within 24 hours. What's eating your time, what replaces it, in what order. Yours to keep.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">04</div>
+          <div class="item-text">
+            <div class="item-title">2-4 Quick Wins Installed</div>
+            <div class="item-desc">Off-the-shelf AI solutions pre-vetted, chosen specifically for your business, and installed within 48 hours.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">05</div>
+          <div class="item-text">
+            <div class="item-title">14 Days Async Support</div>
+            <div class="item-desc">Questions that come up during implementation get answered. Email or voice note.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">06</div>
+          <div class="item-text">
+            <div class="item-title">Follow-Up Call at 2-3 Weeks</div>
+            <div class="item-desc">Check what's working, troubleshoot what isn't, map what comes next.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">07</div>
+          <div class="item-text">
+            <div class="item-title">Personalized Implementation Menu</div>
+            <div class="item-desc">3-5 specific builds surfaced from your audit. Each priced individually. A bundle price for all of them. No obligation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       COMPARISON
+  ═══════════════════════════════ -->
+  <section class="comparison">
+    <div class="comparison-header reveal">
+      <div class="label section-kicker">Before & After</div>
+      <h2 class="comparison-h2" style="margin-top: 14px;">What Changes After The Audit</h2>
+    </div>
+
+    <div class="cmp-grid">
+      <div class="cmp-col with reveal">
+        <div class="cmp-label">With Cairn</div>
+        <ul class="cmp-list">
+          <li><span class="cmp-icon">+</span> 5+ hours reclaimed every week</li>
+          <li><span class="cmp-icon">+</span> Leads followed up automatically</li>
+          <li><span class="cmp-icon">+</span> Client onboarding runs without you</li>
+          <li><span class="cmp-icon">+</span> Admin handled before breakfast</li>
+          <li><span class="cmp-icon">+</span> Clear next steps, not another tool list</li>
+          <li><span class="cmp-icon">+</span> Revenue feels more predictable</li>
+        </ul>
+      </div>
+      <div class="cmp-col without reveal reveal-delay-2">
+        <div class="cmp-label">Without</div>
+        <ul class="cmp-list">
+          <li><span class="cmp-icon">−</span> Sundays disappearing into admin</li>
+          <li><span class="cmp-icon">−</span> Warm leads going cold</li>
+          <li><span class="cmp-icon">−</span> Onboarding done by hand, every time</li>
+          <li><span class="cmp-icon">−</span> Three subscriptions, no real workflow</li>
+          <li><span class="cmp-icon">−</span> Paralysis around which AI tool to use</li>
+          <li><span class="cmp-icon">−</span> Revenue swings month to month</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       BOOKING
+  ═══════════════════════════════ -->
+  <section id="booking" class="booking">
+    <div class="booking-inner">
+      <div class="booking-left reveal">
+        <div class="label label--light section-kicker">Book Your Audit</div>
+        <h2 class="booking-h2" style="margin-top: 16px;">
+          What Would You Do With 5 Extra Hours a Week?
+        </h2>
+        <p class="booking-sub">
+          Most clients reclaim their first five hours within a week of the audit. Not from working harder -- from stopping the work the business should be doing itself.
+        </p>
+
+        <div class="booking-details">
+          <div class="booking-detail">
+            <div class="booking-detail-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="booking-detail-text">45 minutes via Google Meet</div>
+          </div>
+          <div class="booking-detail">
+            <div class="booking-detail-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="booking-detail-text">Pick a time that works for you</div>
+          </div>
+          <div class="booking-detail">
+            <div class="booking-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="booking-detail-text">Written report in your inbox within 24 hours</div>
+          </div>
+          <div class="booking-detail">
+            <div class="booking-detail-icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="booking-detail-text">Full refund if we don't find 5+ hours to reclaim</div>
+          </div>
+        </div>
+
+        <div class="booking-price-row">
+          <div class="booking-price">$997</div>
+          <div class="booking-price-note">Pay at booking &middot; Refund guarantee applies</div>
+        </div>
+      </div>
+
+      <div class="cal-placeholder reveal reveal-delay-2">
+        <div class="cal-header">
+          <span class="cal-title">Select a time</span>
+          <span class="cal-title" style="opacity: 0.5;">May 2026</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-stones">
+            <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" width="64" height="54">
+              <ellipse cx="60" cy="88" rx="50" ry="10" fill="#F5F1EB"/>
+              <ellipse cx="60" cy="72" rx="36" ry="9"  fill="#F5F1EB"/>
+              <ellipse cx="60" cy="55" rx="26" ry="8"  fill="#F5F1EB"/>
+              <ellipse cx="60" cy="40" rx="17" ry="7"  fill="#F5F1EB"/>
+              <ellipse cx="60" cy="27" rx="11" ry="6"  fill="#F5F1EB"/>
+              <ellipse cx="60" cy="16" rx="7"  ry="5"  fill="#F5F1EB"/>
+            </svg>
+          </div>
+          <p class="cal-placeholder-text">
+            Cal.com booking widget<br>will appear here
+          </p>
+          <button class="cal-cta">Book Now -- $997</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       FAQ
+  ═══════════════════════════════ -->
+  <section class="faq">
+    <div class="faq-header reveal">
+      <div class="label section-kicker">Common Questions</div>
+      <h2 class="faq-h2" style="margin-top: 14px;">What People Ask First</h2>
+    </div>
+
+    <div class="faq-list reveal reveal-delay-1">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Do I need to know anything about AI before the audit?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">No. The audit is built around your business, not around AI literacy. You describe what your week looks like, where time is going, and what's frustrating you. The AI part is entirely on my side of the table. You show up as yourself.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>AI tools haven't worked for me before. Why is this different?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Most AI implementations fail because they start with the tool, not the problem. The audit starts with your actual business -- what you do, how you do it, where you lose time. The quick wins aren't a list of tools. They're specific solutions installed and working in your business within 48 hours. You'll see it working before you commit to anything else.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What if my business is too simple for this?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Simpler businesses usually have the most recoverable time. The audit works best for solo operators and very small teams -- coaches, consultants, freelancers, therapists, small creative operators. The fewer people involved, the clearer the bottlenecks and the faster the fixes land.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What's the refund guarantee exactly?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">If you leave the 45-minute audit without identifying at least 5 hours a week you can reclaim, you get a full refund. No questions asked. This guarantee can be offered confidently -- any small service business with a real client load has this much recoverable time. If we don't find it, you shouldn't pay.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What happens after the audit?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">You get the written report within 24 hours, quick wins installed within 48, 14 days of async support, and a follow-up call at 2-3 weeks. If deeper work makes sense after that, you'll receive a personalized implementation menu -- specific builds based on what the audit surfaced, each priced individually. No obligation to go further.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       FINAL CTA
+  ═══════════════════════════════ -->
+  <section class="final-cta">
+    <div class="final-cta-inner">
+      <div class="final-cta-text reveal">
+        <span class="label label--accent section-kicker">Ready?</span>
+        <h2 class="final-cta-h2">
+          The Audit Pays For Itself<br>In Under Two Weeks.
+        </h2>
+      </div>
+      <div class="reveal reveal-delay-2" style="flex-shrink: 0;">
+        <a href="#booking" class="btn-primary" style="font-size: 13px; padding: 16px 36px;">
+          Book the Audit -- $997
+        </a>
+        <div style="margin-top: 12px; font-size: 12px; color: var(--sage); text-align: center; letter-spacing: 0.04em;">
+          Full refund if we don't deliver
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       FOOTER
+  ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg viewBox="0 0 48 40" xmlns="http://www.w3.org/2000/svg" width="22" height="18" aria-hidden="true">
+          <ellipse cx="24" cy="36" rx="20" ry="4"  fill="#F5F1EB" opacity="0.5"/>
+          <ellipse cx="24" cy="28" rx="14.5" ry="3.6" fill="#F5F1EB" opacity="0.5"/>
+          <ellipse cx="24" cy="21" rx="10.5" ry="3.2" fill="#F5F1EB" opacity="0.5"/>
+          <ellipse cx="24" cy="15" rx="7"    ry="2.8" fill="#F5F1EB" opacity="0.5"/>
+          <ellipse cx="24" cy="10" rx="4.5"  ry="2.5" fill="#F5F1EB" opacity="0.5"/>
+          <ellipse cx="24" cy="6"  rx="2.8"  ry="2"   fill="#F5F1EB" opacity="0.5"/>
+        </svg>
+        <span class="footer-wordmark">Cairn</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">How It Works</a>
+        <a href="#included" class="footer-link">What's Included</a>
+        <a href="#booking" class="footer-link">Book the Audit</a>
+      </div>
+      <div class="footer-legal">
+        cairnworks.cc &nbsp;&middot;&nbsp; Aetherium Alchemy LLC
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // FAQ accordion
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+  </script>
+
+</body>
+</html>
